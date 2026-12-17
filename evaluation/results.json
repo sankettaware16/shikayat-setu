@@ -1,0 +1,288 @@
+{
+  "data": {
+    "history_complaints": 300,
+    "test_complaints": 300,
+    "history_incidents": 75,
+    "test_incidents": 75,
+    "departments": 15,
+    "catalogue_lines": 115,
+    "urgent_signals": 13,
+    "languages": [
+      "as",
+      "bn",
+      "en",
+      "gu",
+      "hi",
+      "hi-Latn",
+      "kn",
+      "ml",
+      "mr",
+      "or",
+      "pa",
+      "ta",
+      "te",
+      "ur"
+    ]
+  },
+  "development": {
+    "routing_accuracy_on_history": 0.8466666666666667,
+    "review_margin_grid": {
+      "0.01": {
+        "share_flagged": 0.07666666666666666,
+        "accuracy_when_confident": 0.8916967509025271
+      },
+      "0.02": {
+        "share_flagged": 0.16000000000000003,
+        "accuracy_when_confident": 0.9246031746031746
+      },
+      "0.03": {
+        "share_flagged": 0.21333333333333337,
+        "accuracy_when_confident": 0.9279661016949152
+      },
+      "0.04": {
+        "share_flagged": 0.30000000000000004,
+        "accuracy_when_confident": 0.9523809523809523
+      },
+      "0.05": {
+        "share_flagged": 0.3933333333333333,
+        "accuracy_when_confident": 0.989010989010989
+      }
+    },
+    "used_review_margin": 0.02,
+    "best_urgent_threshold": 0.59,
+    "used_urgent_threshold": 0.59,
+    "best_duplicate_threshold": 0.81,
+    "used_duplicate_threshold": 0.81
+  },
+  "routing": {
+    "Param 2 Embedding, problem catalogue (the product)": {
+      "top1": 0.8766666666666667,
+      "top3": 0.98
+    },
+    "Keyword search (word TF-IDF), same catalogue": {
+      "top1": 0.12666666666666668,
+      "top3": 0.24666666666666667
+    },
+    "Character n-gram TF-IDF, same catalogue": {
+      "top1": 0.13333333333333333,
+      "top3": 0.25666666666666665
+    },
+    "Param 2 Embedding, vote of 5 nearest past complaints (no catalogue)": {
+      "top1": 0.72,
+      "top3": 0.8866666666666667
+    },
+    "Keyword search, vote of 5 nearest past complaints": {
+      "top1": 0.18,
+      "top3": 0.35333333333333333
+    }
+  },
+  "routing_per_language": {
+    "en": {
+      "n": 22,
+      "param2": 0.9090909090909091,
+      "keyword": 0.5,
+      "keyword_history": 0.18181818181818182
+    },
+    "hi": {
+      "n": 22,
+      "param2": 0.8636363636363636,
+      "keyword": 0.0,
+      "keyword_history": 0.09090909090909091
+    },
+    "mr": {
+      "n": 21,
+      "param2": 0.8571428571428571,
+      "keyword": 0.09523809523809523,
+      "keyword_history": 0.19047619047619047
+    },
+    "bn": {
+      "n": 21,
+      "param2": 0.9047619047619048,
+      "keyword": 0.047619047619047616,
+      "keyword_history": 0.19047619047619047
+    },
+    "ta": {
+      "n": 21,
+      "param2": 0.9047619047619048,
+      "keyword": 0.09523809523809523,
+      "keyword_history": 0.19047619047619047
+    },
+    "te": {
+      "n": 21,
+      "param2": 0.8095238095238095,
+      "keyword": 0.047619047619047616,
+      "keyword_history": 0.14285714285714285
+    },
+    "gu": {
+      "n": 22,
+      "param2": 0.8636363636363636,
+      "keyword": 0.09090909090909091,
+      "keyword_history": 0.22727272727272727
+    },
+    "kn": {
+      "n": 22,
+      "param2": 0.8636363636363636,
+      "keyword": 0.045454545454545456,
+      "keyword_history": 0.09090909090909091
+    },
+    "ml": {
+      "n": 22,
+      "param2": 0.8636363636363636,
+      "keyword": 0.09090909090909091,
+      "keyword_history": 0.22727272727272727
+    },
+    "pa": {
+      "n": 22,
+      "param2": 0.8636363636363636,
+      "keyword": 0.0,
+      "keyword_history": 0.18181818181818182
+    },
+    "or": {
+      "n": 21,
+      "param2": 0.9047619047619048,
+      "keyword": 0.0,
+      "keyword_history": 0.2857142857142857
+    },
+    "ur": {
+      "n": 21,
+      "param2": 0.9523809523809523,
+      "keyword": 0.047619047619047616,
+      "keyword_history": 0.09523809523809523
+    },
+    "as": {
+      "n": 21,
+      "param2": 0.8571428571428571,
+      "keyword": 0.14285714285714285,
+      "keyword_history": 0.2857142857142857
+    },
+    "hi-Latn": {
+      "n": 21,
+      "param2": 0.8571428571428571,
+      "keyword": 0.5714285714285714,
+      "keyword_history": 0.14285714285714285
+    }
+  },
+  "routing_per_department": {
+    "water_supply": 1.0,
+    "sewerage_drainage": 0.75,
+    "roads_footpaths": 0.95,
+    "street_lighting": 0.85,
+    "solid_waste": 0.75,
+    "electricity": 0.7,
+    "public_health": 1.0,
+    "police_safety": 0.85,
+    "ration_pds": 1.0,
+    "pensions_welfare": 0.9,
+    "revenue_land": 0.85,
+    "school_education": 0.8,
+    "public_transport": 0.95,
+    "stray_animals": 0.85,
+    "building_encroachment": 0.95
+  },
+  "routing_confusions": [
+    {
+      "true": "sewerage_drainage",
+      "predicted": "solid_waste",
+      "count": 4
+    },
+    {
+      "true": "solid_waste",
+      "predicted": "public_transport",
+      "count": 3
+    },
+    {
+      "true": "street_lighting",
+      "predicted": "electricity",
+      "count": 2
+    },
+    {
+      "true": "electricity",
+      "predicted": "building_encroachment",
+      "count": 2
+    },
+    {
+      "true": "pensions_welfare",
+      "predicted": "school_education",
+      "count": 2
+    },
+    {
+      "true": "revenue_land",
+      "predicted": "ration_pds",
+      "count": 2
+    },
+    {
+      "true": "school_education",
+      "predicted": "solid_waste",
+      "count": 2
+    },
+    {
+      "true": "school_education",
+      "predicted": "building_encroachment",
+      "count": 2
+    }
+  ],
+  "review_flag": {
+    "share_flagged": 0.19666666666666666,
+    "accuracy_when_confident": 0.9336099585062241,
+    "accuracy_when_flagged": 0.6440677966101694
+  },
+  "routing_by_catalogue_size": {
+    "1": 0.5666666666666667,
+    "2": 0.6473333333333333,
+    "4": 0.746,
+    "6": 0.8086666666666666,
+    "all": 0.8766666666666667
+  },
+  "duplicates": {
+    "Param 2 Embedding + ward check (the product)": {
+      "precision": 0.9611167509996743,
+      "recall": 0.9884444444444445,
+      "f1": 0.9745843403265049,
+      "flagged": 231.4,
+      "repeats": 225.0
+    },
+    "Param 2 Embedding, no ward check": {
+      "precision": 0.9119191296131752,
+      "recall": 0.984,
+      "f1": 0.9465680205813533,
+      "flagged": 242.8,
+      "repeats": 225.0
+    },
+    "Param 2 Embedding without the incident instruction + ward check": {
+      "precision": 0.9265348374271148,
+      "recall": 0.9511111111111111,
+      "f1": 0.9386104715674378,
+      "flagged": 231.0,
+      "repeats": 225.0,
+      "threshold": 0.83
+    },
+    "Keyword search (word TF-IDF) + ward check": {
+      "precision": 0.004008933581737784,
+      "recall": 0.005333333333333333,
+      "f1": 0.004577250198606729,
+      "flagged": 299.4,
+      "repeats": 225.0,
+      "threshold": 0.15
+    },
+    "Character n-gram TF-IDF + ward check": {
+      "precision": 0.015412522452910258,
+      "recall": 0.018666666666666668,
+      "f1": 0.01688395027119182,
+      "flagged": 272.6,
+      "repeats": 225.0,
+      "threshold": 0.3
+    }
+  },
+  "duplicate_grouping": {
+    "complaints": 300,
+    "issues_created": 69,
+    "true_incidents": 75
+  },
+  "urgency": {
+    "precision": 0.7413793103448276,
+    "recall": 0.7166666666666667,
+    "f1": 0.728813559322034,
+    "flagged": 58,
+    "actual": 60
+  }
+}

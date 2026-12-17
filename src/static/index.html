@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shikayat Setu · शिकायत सेतु</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e6457'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">से</span>
+      <div>
+        <h1>Shikayat Setu <span class="native">शिकायत सेतु</span></h1>
+        <p data-i18n="tagline">Write your complaint in your own language. It reaches the right department.</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="citizen" data-i18n="tabCitizen">File a complaint</button>
+      <button class="tab" data-tab="officer" data-i18n="tabOfficer">Officer desk</button>
+      <button class="tab" data-tab="about" data-i18n="tabAbout">How it works</button>
+      <button class="lang-toggle" id="langToggle" title="Switch interface language">हिन्दी</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="citizen" class="panel active">
+      <div class="grid two">
+        <div class="card">
+          <h2 data-i18n="formTitle">Tell us what is wrong</h2>
+          <p class="hint" data-i18n="formHint">Any of 22 Indian languages or English. Typing Hindi in English letters works too.</p>
+          <textarea id="text" rows="6" dir="auto" data-i18n-placeholder="placeholder"
+            placeholder="Example: हमारे मोहल्ले में तीन दिन से नल में पानी नहीं आ रहा है..."></textarea>
+          <div class="row">
+            <label for="ward" data-i18n="wardLabel">Your area (optional)</label>
+            <select id="ward"></select>
+          </div>
+          <div class="row actions">
+            <button id="checkBtn" class="primary" data-i18n="check">Check my complaint</button>
+            <button id="clearBtn" class="ghost" data-i18n="clear">Clear</button>
+          </div>
+          <div class="samples">
+            <div class="samples-head">
+              <span data-i18n="samplesTitle">Or try an unseen sample complaint</span>
+              <button id="moreSamples" class="link" data-i18n="moreSamples">Show others</button>
+            </div>
+            <div id="sampleList" class="sample-list"></div>
+          </div>
+        </div>
+        <div class="card" id="resultCard">
+          <div id="result" class="empty" data-i18n="resultEmpty">Your complaint's department, urgency and any earlier reports of the same problem will show here.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="officer" class="panel">
+      <div id="tiles" class="tiles"></div>
+      <div class="toolbar">
+        <select id="deptFilter"></select>
+        <div class="chips" id="viewChips">
+          <button class="chip active" data-view="all">All open</button>
+          <button class="chip" data-view="new">New, not yet verified</button>
+          <button class="chip" data-view="urgent">Urgent</button>
+          <button class="chip" data-view="review">Needs review</button>
+          <button class="chip" data-view="repeats">Reported more than once</button>
+        </div>
+        <span class="spacer"></span>
+        <button id="simulateBtn" class="primary small">Bring in 12 sample complaints</button>
+        <button id="resetBtn" class="ghost small">Reset demo</button>
+      </div>
+      <div id="issues" class="issues"></div>
+    </section>
+
+    <section id="about" class="panel">
+      <div class="grid two">
+        <div class="card prose">
+          <h2>What happens to a complaint</h2>
+          <ol>
+            <li><b>Two model calls.</b> The complaint text is sent to Param 2 Embedding twice: once to capture what kind of problem it is, once to capture which incident it is. Each call returns 1,024 numbers that stand for the meaning, whatever the language.</li>
+            <li><b>Department.</b> Every department has a short list of the problems it handles (the catalogue on this page, written in English). The complaint goes to the department whose line is closest in meaning. If two departments are nearly tied, it is marked “needs review”.</li>
+            <li><b>Repeats.</b> If an open complaint from the same area describes the same incident, the new one joins that issue. An officer sees one issue with many reports, not many tickets.</li>
+            <li><b>Urgency.</b> If the complaint is close in meaning to a danger signal (a live wire, an open manhole, a missing child), it is flagged urgent and moves to the top.</li>
+            <li><b>Teaching.</b> When complaints of a new kind start arriving, an officer adds one line to the catalogue. Nothing is retrained.</li>
+          </ol>
+          <p>There is no chatbot and no generated text. The desk only finds, sorts and shows what people wrote.</p>
+          <h2 style="margin-top:20px">Model calls in this session</h2>
+          <div id="modelCalls" class="calls"></div>
+          <p class="hint">Param 2 Embedding is the only AI model in this product. Each text is sent once and its vector is cached. The writing-system label on a complaint comes from Unicode character ranges, not a model.</p>
+        </div>
+        <div class="card prose">
+          <h2>Problem catalogue</h2>
+          <p class="hint">What each department handles. Complaints in any language are matched to these lines by meaning.</p>
+          <div class="row"><select id="catalogueDept" aria-label="Department"></select></div>
+          <ul id="catalogueLines" class="catalogue"></ul>
+          <div class="row" id="catalogueForm">
+            <input id="catalogueText" type="text" placeholder="Add a problem this department handles, in a few words" aria-label="New catalogue line">
+            <button id="catalogueAdd" class="primary small">Add line</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

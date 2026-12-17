@@ -1,0 +1,11 @@
+.env
+apikey.txt
+api-info.txt
+__pycache__/
+*.pyc
+.venv/
+data/desk.sqlite
+data/raw/plan_*.json
+.DS_Store
+embeddathon-2026-problem-statement.pdf
+SUBMISSION_FORM.md

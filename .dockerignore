@@ -1,0 +1,7 @@
+.env
+apikey.txt
+.venv
+.git
+data/desk.sqlite
+data/raw
+extra

@@ -1,0 +1,147 @@
+{
+  "water_supply": [
+    "No water is coming in the taps",
+    "Water supply comes for a very short time or at very low pressure",
+    "Tap water is dirty, muddy or smells bad",
+    "Drinking water pipeline is leaking or has burst and water is being wasted",
+    "Water tanker has not come to our area",
+    "Water bill is wrong or too high",
+    "People are falling sick after drinking the tap water",
+    "New water connection has not been given",
+    "The public handpump or borewell is not working"
+  ],
+  "sewerage_drainage": [
+    "Sewage is overflowing onto the street",
+    "The drain or gutter is blocked and choked",
+    "Manhole cover is missing or broken and someone can fall in",
+    "Rainwater does not drain and the street stays waterlogged",
+    "Dirty sewer water is entering houses",
+    "The sewer line is broken and there is a foul smell",
+    "The open drain has not been cleaned or desilted for months"
+  ],
+  "roads_footpaths": [
+    "The road is full of potholes",
+    "The road was dug up and has not been repaired",
+    "The footpath is broken and people cannot walk on it",
+    "The road surface is damaged and vehicles skid or get stuck",
+    "A speed breaker is needed, or an unmarked speed breaker is causing accidents",
+    "Road repair or tarring work has been left unfinished",
+    "The road has caved in and there is a big crater"
+  ],
+  "street_lighting": [
+    "Street lights are not working and the road is dark at night",
+    "The street light bulb is fused and has not been replaced",
+    "Street lights stay switched on all day",
+    "The street light pole is bent, rusted or about to fall",
+    "There are no street lights at all on this stretch",
+    "The street light keeps flickering"
+  ],
+  "solid_waste": [
+    "Garbage has not been collected for many days",
+    "The garbage van does not come to our lane",
+    "The dustbin is overflowing and garbage is spread on the road",
+    "People dump garbage on the empty plot",
+    "Garbage is being burnt in the open and the smoke is a problem",
+    "A dead animal is lying on the road and needs to be removed",
+    "The public toilet is filthy and is not cleaned",
+    "The sweeper does not come to sweep the street"
+  ],
+  "electricity": [
+    "There are power cuts for many hours every day",
+    "Voltage is low or fluctuating and appliances are getting damaged",
+    "The electricity bill is wrong or far too high",
+    "The electricity meter is faulty or running fast",
+    "The transformer has failed, is sparking or has caught fire",
+    "A live electric wire is hanging low or has fallen on the ground",
+    "New electricity connection has not been given",
+    "Someone got an electric shock from the pole or the wire"
+  ],
+  "public_health": [
+    "The doctor is not present at the government hospital or health centre",
+    "Medicines are not available at the government hospital",
+    "The ambulance did not come or came very late",
+    "Mosquitoes are breeding and dengue or malaria cases are rising, fogging is needed",
+    "The hospital is dirty or staff asked for money for treatment",
+    "An eatery or shop is selling stale, adulterated or unsafe food",
+    "Vaccination or health check-up is not being done at the health centre",
+    "No beds or no staff at the government hospital"
+  ],
+  "police_safety": [
+    "There was a theft or burglary",
+    "Women or girls are being harassed or stalked",
+    "Illegal liquor is being sold or gambling is going on",
+    "A person or a child is missing",
+    "Vehicles are driven rashly, on the wrong side or parked illegally",
+    "Loudspeakers or loud music play late at night",
+    "The police station refused to register my FIR",
+    "Drunk men or anti-social elements create trouble and fights",
+    "Chain snatching or mobile snatching is happening"
+  ],
+  "ration_pds": [
+    "The ration shop dealer does not give our full ration",
+    "The ration shop stays closed",
+    "The dealer gives less weight of grain than we are entitled to",
+    "The wheat or rice from the ration shop is rotten or of bad quality",
+    "My ration card has not been made or a family member's name has not been added",
+    "The biometric machine at the ration shop fails and we are sent back without grain",
+    "The ration dealer charges more than the government rate or sells grain in the black market"
+  ],
+  "pensions_welfare": [
+    "Old-age pension has not come for several months",
+    "Widow pension has stopped or was never started",
+    "Disability pension has not been received",
+    "The student's scholarship money has not been credited",
+    "Money from a government welfare scheme is stuck or has not reached my bank account",
+    "My pension application has been pending for a long time",
+    "My name was removed from the list of beneficiaries"
+  ],
+  "revenue_land": [
+    "Mutation or name transfer in the land records is pending",
+    "The land record has a wrong name, area or entry",
+    "Income certificate has not been issued",
+    "Caste certificate has not been issued",
+    "Domicile or residence certificate is delayed",
+    "The clerk at the tehsil office is asking for a bribe",
+    "Land measurement or demarcation has not been done",
+    "Property tax or property document problem"
+  ],
+  "school_education": [
+    "Teachers do not come to the government school",
+    "The midday meal is bad or is not being given",
+    "The school building, roof or classroom is damaged",
+    "The school has no toilet or no drinking water",
+    "Textbooks or uniforms have not been given to the children",
+    "The school is demanding extra fees or donation",
+    "A teacher beat or mistreated a student",
+    "There are not enough teachers in the school"
+  ],
+  "public_transport": [
+    "The city bus does not come on time or the route has been cancelled",
+    "The bus does not stop at our bus stop",
+    "The bus stop has no shelter or is broken",
+    "Auto-rickshaw or taxi drivers overcharge or refuse to go by the meter",
+    "The bus conductor or driver behaved rudely",
+    "The bus is in bad condition, overcrowded or driven dangerously",
+    "The conductor did not give a ticket or the change"
+  ],
+  "stray_animals": [
+    "Stray dogs are chasing and biting people",
+    "A pack of stray dogs has made it frightening to walk here",
+    "Stray cattle sit on the road and cause accidents",
+    "Monkeys are entering houses and attacking people",
+    "An injured or sick animal is lying on the street and needs help",
+    "Stray dogs need to be sterilised or vaccinated",
+    "A dog that seems rabid is biting people",
+    "Pigs are roaming in the colony"
+  ],
+  "building_encroachment": [
+    "Illegal construction is going on without permission",
+    "Extra floors are being built against the rules",
+    "Shops or stalls have encroached on the footpath or the road",
+    "Public land or a park has been occupied illegally",
+    "An old building is in a dangerous condition and may collapse",
+    "Hawkers and carts block the road",
+    "Illegal hoardings or banners have been put up",
+    "A wall or balcony is about to fall on passers-by"
+  ]
+}
