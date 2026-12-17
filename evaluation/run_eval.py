@@ -193,6 +193,7 @@ def main():
     results["development"] = {
         "routing_accuracy_on_history": accuracy(dev_rankings, dev_truth),
         "review_margin_grid": margins, "used_review_margin": config.REVIEW_MARGIN,
+        "used_min_match": config.MIN_MATCH,
         "best_urgent_threshold": best_urgent, "used_urgent_threshold": config.URGENT_THRESHOLD,
         "best_duplicate_threshold": best_threshold(incident_vecs, items, H, duplicate_grid),
         "used_duplicate_threshold": config.DUPLICATE_THRESHOLD,
@@ -230,8 +231,8 @@ def main():
     confusions = Counter((truth[n], product[n][0][0]) for n in range(len(T)) if product[n][0][0] != truth[n])
     results["routing_confusions"] = [{"true": a, "predicted": b, "count": c} for (a, b), c in confusions.most_common(8)]
 
-    sure = [n for n in range(len(T)) if routing.margin(product[n]) >= config.REVIEW_MARGIN]
-    unsure = [n for n in range(len(T)) if routing.margin(product[n]) < config.REVIEW_MARGIN]
+    sure = [n for n in range(len(T)) if not routing.needs_review(product[n])]
+    unsure = [n for n in range(len(T)) if routing.needs_review(product[n])]
     results["review_flag"] = {
         "share_flagged": len(unsure) / len(T),
         "accuracy_when_confident": accuracy([product[n] for n in sure], [truth[n] for n in sure]),
@@ -288,7 +289,7 @@ def main():
             department, score, line = product[n][0]
             writer.writerow([items[i]["incident_id"], items[i]["lang"], items[i]["text"], truth[n], department,
                              catalogue[line][1], f"{score:.3f}", f"{routing.margin(product[n]):.3f}",
-                             routing.margin(product[n]) < config.REVIEW_MARGIN, department == truth[n],
+                             routing.needs_review(product[n]), department == truth[n],
                              keyword[n][0][0], keyword[n][0][0] == truth[n], actual[n], predicted[n]])
     with open(HERE / "duplicate_outputs.csv", "w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
@@ -326,7 +327,7 @@ def write_report(r, departments):
         f"- Routing uses a problem catalogue of {data['catalogue_lines']} short English lines (about 8 per department). "
         "No complaint text is used to route.",
         "- The complaints are sample data written for this project (see the README), not real citizen records.",
-        f"- Settings used: review margin {dev['used_review_margin']}, repeat threshold {dev['used_duplicate_threshold']} "
+        f"- Settings used: review margin {dev['used_review_margin']}, weak-match line {dev['used_min_match']}, repeat threshold {dev['used_duplicate_threshold']} "
         f"(best on history: {dev['best_duplicate_threshold']}), urgent threshold {dev['used_urgent_threshold']} "
         f"(best on history: {dev['best_urgent_threshold']}).",
         "",
@@ -352,7 +353,7 @@ def write_report(r, departments):
         lines += [f"- {names[c['true']]} → {names[c['predicted']]}: {c['count']}" for c in r["routing_confusions"]]
     review = r["review_flag"]
     lines += ["", "### The \"needs review\" flag", "",
-              f"- {pct(review['share_flagged'])} of test complaints have two departments nearly tied and go to an officer to check.",
+              f"- {pct(review['share_flagged'])} of test complaints have two departments nearly tied, or match no catalogue line well, and go to an officer to check.",
               f"- Routing accuracy on the rest: {pct(review['accuracy_when_confident'])}.",
               f"- Routing accuracy on the flagged ones: {pct(review['accuracy_when_flagged'])}."]
     lines += ["", "### How many catalogue lines does a department need?", "",

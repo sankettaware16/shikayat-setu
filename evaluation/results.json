@@ -49,6 +49,7 @@
       }
     },
     "used_review_margin": 0.02,
+    "used_min_match": 0.6,
     "best_urgent_threshold": 0.59,
     "used_urgent_threshold": 0.59,
     "best_duplicate_threshold": 0.81,
@@ -222,9 +223,9 @@
     }
   ],
   "review_flag": {
-    "share_flagged": 0.19666666666666666,
-    "accuracy_when_confident": 0.9336099585062241,
-    "accuracy_when_flagged": 0.6440677966101694
+    "share_flagged": 0.22,
+    "accuracy_when_confident": 0.9358974358974359,
+    "accuracy_when_flagged": 0.6666666666666666
   },
   "routing_by_catalogue_size": {
     "1": 0.5666666666666667,

@@ -157,7 +157,7 @@ class Desk:
                 "department": ranked[0][0],
                 "match_score": round(ranked[0][1], 3),
                 "margin": round(gap, 3),
-                "needs_review": gap < config.REVIEW_MARGIN,
+                "needs_review": routing.needs_review(ranked),
                 "ranking": [{"department": department, "score": round(score, 3), "line": self.catalogue[index][1]}
                             for department, score, index in ranked[:3]],
                 "urgent": urgent,

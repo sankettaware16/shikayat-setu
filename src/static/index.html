@@ -78,7 +78,7 @@
           <h2>What happens to a complaint</h2>
           <ol>
             <li><b>Two model calls.</b> The complaint text is sent to Param 2 Embedding twice: once to capture what kind of problem it is, once to capture which incident it is. Each call returns 1,024 numbers that stand for the meaning, whatever the language.</li>
-            <li><b>Department.</b> Every department has a short list of the problems it handles (the catalogue on this page, written in English). The complaint goes to the department whose line is closest in meaning. If two departments are nearly tied, it is marked “needs review”.</li>
+            <li><b>Department.</b> Every department has a short list of the problems it handles (the catalogue on this page, written in English). The complaint goes to the department whose line is closest in meaning. If two departments are nearly tied, or nothing in the catalogue matches well, it is marked “needs review”.</li>
             <li><b>Repeats.</b> If an open complaint from the same area describes the same incident, the new one joins that issue. An officer sees one issue with many reports, not many tickets.</li>
             <li><b>Urgency.</b> If the complaint is close in meaning to a danger signal (a live wire, an open manhole, a missing child), it is flagged urgent and moves to the top.</li>
             <li><b>Teaching.</b> When complaints of a new kind start arriving, an officer adds one line to the catalogue. Nothing is retrained.</li>

@@ -24,7 +24,7 @@ A city helpline gets complaints in many languages. Today a person reads each one
 ## How it works
 
 1. **Two model calls per complaint.** The text goes to Param 2 Embedding twice, with two different instructions. One vector captures *what kind of problem* this is. The other captures *which incident* this is.
-2. **Department.** Each department has a short list of the problems it handles: 115 plain English lines such as "Sewage is overflowing onto the street" ([data/problem_catalogue.json](data/problem_catalogue.json)). The complaint goes to the department whose line is closest in meaning. If the top two departments are nearly tied, the complaint is marked "needs review" for an officer.
+2. **Department.** Each department has a short list of the problems it handles: 115 plain English lines such as "Sewage is overflowing onto the street" ([data/problem_catalogue.json](data/problem_catalogue.json)). The complaint goes to the department whose line is closest in meaning. If the top two departments are nearly tied, or no line matches well (for example a kind of problem the catalogue does not list yet), the complaint is marked "needs review" for an officer.
 3. **Urgency.** The same vector is compared with 13 danger signals such as "A live electric wire is lying where people walk" ([data/urgent_signals.json](data/urgent_signals.json)). A close match flags the complaint urgent.
 4. **Repeats.** The incident vector is compared with every open complaint from the same ward. If one is close enough, the new complaint joins that issue and follows its department.
 
@@ -58,7 +58,7 @@ Measured on 300 unseen sample complaints about 75 incidents, in 14 languages, ac
 |---|---|---|
 | Right department, first choice | **87.7%** | 12.7% |
 | Right department within the top 3 | **98.0%** | 24.7% |
-| Right department, when the desk did not ask for review (80% of complaints) | **93.4%** | n/a |
+| Right department, when the desk did not ask for review (78% of complaints) | **93.6%** | n/a |
 | Repeats attached to the right earlier report (F1) | **97.5%** (precision 96.1%, recall 98.8%) | 0.5% |
 | Urgent complaints flagged (F1) | **72.9%** (precision 74.1%, recall 71.7%) | n/a |
 
@@ -140,7 +140,7 @@ extra/screenshots/
 
 - The demo city, its wards and its complaints are invented. Results on real complaints are unknown.
 - Repeat detection relies on the citizen picking their ward. Without it, precision falls from 96% to 91%.
-- One in five complaints is sent for an officer's check. That is by design, but it is still work for the officer.
+- About one in five complaints (22%) is sent for an officer's check. That is by design, but it is still work for the officer.
 - The catalogue decides routing quality. With 4 lines per department instead of about 8, accuracy drops to 75%.
 - Department names are shown in English and Hindi only. A Tamil speaker can write in Tamil but reads the result in English or Hindi.
 - Complaints are stored in a local SQLite file. There is no login and no status tracking for citizens yet.

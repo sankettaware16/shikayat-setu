@@ -27,6 +27,11 @@ def margin(ranked):
     return ranked[0][1] - ranked[1][1] if len(ranked) > 1 else 1.0
 
 
+def needs_review(ranked):
+    """True when the routing should be checked by an officer: a near tie, or no good match at all."""
+    return margin(ranked) < config.REVIEW_MARGIN or ranked[0][1] < config.MIN_MATCH
+
+
 def urgency(query, signal_vecs):
     """Similarity to the closest urgent signal, and which signal it was."""
     sims = signal_vecs @ query

@@ -23,6 +23,7 @@ INCIDENT_INSTRUCTION = "Retrieve citizen complaints that report the same inciden
 
 # Chosen on the development split by evaluation/run_eval.py (see evaluation/RESULTS.md).
 REVIEW_MARGIN = 0.02        # top two departments closer than this: an officer checks the routing
+MIN_MATCH = 0.60            # best catalogue match below this: nothing fits well, an officer checks
 DUPLICATE_THRESHOLD = 0.81  # incident similarity at or above this, in the same ward: a repeat
 URGENT_THRESHOLD = 0.59     # similarity to an urgent signal at or above this: flagged urgent
 
